@@ -1,0 +1,20 @@
+{
+  "name": "face-recognition",
+  "version": "1.0.0",
+  "description": "M346 Cloud Face Recognition Service using AWS Rekognition",
+  "main": "index.js",
+  "scripts": {
+    "test": "node index.js"
+  },
+  "keywords": [
+    "aws",
+    "rekognition",
+    "face-recognition",
+    "m346"
+  ],
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-rekognition": "^3.1183.0",
+    "@aws-sdk/client-s3": "^3.1183.0"
+  }
+}

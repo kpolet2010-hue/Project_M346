@@ -20,22 +20,22 @@ NAME=$(basename "$FOTO")
 ERGEBNIS="$NAME.json"   # So speichert Lambda das Ergebnis
 
 # Altes Ergebnis löschen, damit wir nicht ein altes Resultat lesen (mehrfach ausführbar)
-aws s3 rm "s3://$OUT_BUCKET/$ERGEBNIS" --region "$AWS_REGION" > /dev/null
+aws s3 rm "s3://$OUTPUT_BUCKET/$ERGEBNIS" --region "$REGION" > /dev/null
 
-echo "Lade $NAME in $IN_BUCKET hoch ..."
-aws s3 cp "$FOTO" "s3://$IN_BUCKET/$NAME" --region "$AWS_REGION" > /dev/null
+echo "Lade $NAME in $INPUT_BUCKET hoch ..."
+aws s3 cp "$FOTO" "s3://$INPUT_BUCKET/$NAME" --region "$REGION" > /dev/null
 
 # Alle 2 Sekunden prüfen, ob das Ergebnis da ist (max 60s)
 echo "Warte auf Analyse ..."
 for i in $(seq 1 30); do
-  if aws s3api head-object --bucket "$OUT_BUCKET" --key "$ERGEBNIS" --region "$AWS_REGION" > /dev/null 2>&1; then
+  if aws s3api head-object --bucket "$OUTPUT_BUCKET" --key "$ERGEBNIS" --region "$REGION" > /dev/null 2>&1; then
     break
   fi
   sleep 2
 done
 
 # JSON herunterladen (Timeout nach 60s)
-aws s3 cp "s3://$OUT_BUCKET/$ERGEBNIS" "$ERGEBNIS" --region "$AWS_REGION" > /dev/null
+aws s3 cp "s3://$OUTPUT_BUCKET/$ERGEBNIS" "$ERGEBNIS" --region "$REGION" > /dev/null
 echo "Ergebnis gespeichert: $ERGEBNIS"
 
 # Ausgabe
