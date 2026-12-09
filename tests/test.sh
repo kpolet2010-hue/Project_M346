@@ -2,7 +2,8 @@
 # Datum: 2026-12-02
 # Autor: David Krnetic
 #
-# Test-Script: Foto hochladen, auf Analyse warten, Ergebnis ausgeben
+# Test-Script: Datei hochladen, auf Analyse warten, Ergebnis ausgeben
+# Gedacht für Sonderfälle: z.B. docx statt jpg oder zwei Personen im Bild
 # Voraussetzungen: AWS CLI, jq, ausgefuellte .env im Hauptordner
 
 # Bei einem Fehler sofort abbrechen
@@ -12,10 +13,10 @@ set -e
 cd "$(dirname "$0")/.."
 source .env
 
-# Foto aus dem 1. Argument, sonst Hinweis und Abbruch
+# Datei aus dem 1. Argument, sonst Hinweis und Abbruch
 FOTO="$1"
 if [ ! -f "$FOTO" ]; then
-  echo "Verwendung: $0 <pfad-zum-foto.jpg>"
+  echo "Verwendung: $0 <pfad-zur-datei>"
   exit 1
 fi
 
@@ -41,7 +42,8 @@ done
 
 # Nach 60s ohne Ergebnis abbrechen
 if [ "$GEFUNDEN" = "nein" ]; then
-  echo "Fehler: Nach 60 Sekunden kein Ergebnis in $OUTPUT_BUCKET. Logs der Lambda in CloudWatch prüfen."
+  echo "Kein Ergebnis nach 60 Sekunden. Die Lambda hat die Datei nicht verarbeiten können"
+  echo "(z.B. kein gültiges Bild). Details: Logs der Lambda in CloudWatch."
   exit 1
 fi
 
@@ -51,11 +53,8 @@ ZIEL="tests/output/$ERGEBNIS"
 aws s3 cp "s3://$OUTPUT_BUCKET/$ERGEBNIS" "$ZIEL" --region "$REGION" > /dev/null
 echo "Ergebnis gespeichert: $ZIEL"
 
-# Ausgabe
-echo "Erkannte Personen:"
+# Ausgabe: erkannte Personen und Gesichter, die keiner bekannten Person zugeordnet wurden
 ANZAHL=$(jq '.CelebrityFaces | length' "$ZIEL")
-if [ "$ANZAHL" -eq 0 ]; then
-  echo "  keine bekannte Person erkannt"
-else
-  jq -r '.CelebrityFaces[] | "  \(.Name): \(.MatchConfidence)%"' "$ZIEL"
-fi
+UNBEKANNT=$(jq '.UnrecognizedFaces | length' "$ZIEL")
+echo "Erkannte Personen: $ANZAHL (weitere Gesichter ohne Namen: $UNBEKANNT)"
+jq -r '.CelebrityFaces[] | "  \(.Name): \(.MatchConfidence)%"' "$ZIEL"
