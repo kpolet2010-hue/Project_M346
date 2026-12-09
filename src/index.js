@@ -19,9 +19,7 @@ const rekognitionClient = new RekognitionClient({});
 
 // Lambda Handler
 export async function handler(event) {
-
-    const inputBucket = event.Records[0].s3.bucket.name;
-    const imageKey = event.Records[0].s3.object.key;
+    const { outputBucket, inputBucket, imageKey } = validateEnvironment(event); 
 
     const command = new RecognizeCelebritiesCommand({
         Image: {
@@ -35,6 +33,11 @@ export async function handler(event) {
     // Startet die Celebrity-Erkennung mit dem hochgeladenen Bild im Input-Bucket.
     const result = await rekognitionClient.send(command);
 
+    // Prüft, ob Rekognition ein Ergebnis zurückgegeben hat
+    if (!result) {
+        throw new Error("Rekognition did not return a result");
+    }
+
     const celebrities = result.CelebrityFaces || [];
 
 
@@ -44,28 +47,90 @@ export async function handler(event) {
         );
     });
 
-    await saveResult(result, event);
-
+    await saveResult(result, outputBucket, imageKey);
     console.log("Recognition completed!");
-
-    
 }
 
-async function saveResult(result, event) {
-    const outputBucket = process.env.OUTPUT_BUCKET;
-    const imageKey = event.Records[0].s3.object.key;
+async function saveResult(result, outputBucket, imageKey) {
     const outputKey = `${imageKey}.json`;
     const jsonData = JSON.stringify(result, null, 2);
+
     const command = new PutObjectCommand({
         Bucket: outputBucket,
         Key: outputKey,
         Body: jsonData,
         ContentType: "application/json"
-    })
+    });
 
-    // Speichert das serialisierte Rekognition-Ergebnis als JSON-Datei im Output-Bucket.
-    await s3.send(command);
+    // Erstellt einen AbortController, damit ein laufender S3-Request abgebrochen werden kann
+    const controller = new AbortController();
+    // Startet einen Timer, der den S3-Request nach 15 Sekunden abbricht
+    const timeout = setTimeout(() => controller.abort(), 15000);
 
-    console.log(`Saved successful in output bucket ${outputBucket}, output key: ${outputKey}`);
+    try {
+        // Sendet den PutObject-Request an S3
+        // Das AbortSignal ermöglicht es, den Request bei einem Timeout abzubrechen
+        await s3.send(command, {
+            abortSignal: controller.signal
+        });
+    } catch (error) {
+        // Gibt den aufgetretenen Fehler in der CloudWatch-Konsole aus
+        console.error("Failed to save result to S3:", error);
+        // Wirft den Fehler erneut, damit AWS Lambda den fehlgeschlagenen Aufruf erkennt
+        throw error;
+    } finally {
+        // Entfernt den Timer, sobald der Request abgeschlossen oder fehlgeschlagen ist
+        clearTimeout(timeout);
+    }
 }
 
+// Funktion, um die Dateiendung eines Dateinamens herauszufinden
+function getFileEnding(fileName) {
+    // split(".") teilt den Dateinamen an jedem Punkt in ein Array auf.
+    // pop() gibt das letzte Element zurück, also die Dateiendung.
+    // toLowerCase() wandelt diese in Kleinbuchstaben um.    
+    return fileName.split(".").pop().toLowerCase();
+}
+
+// Validiert die wichtigsten Input/Output Parameter der Lambda Funktion 
+function validateEnvironment(event) {
+
+    // Prüft, ob das S3-Event vorhanden ist
+    // ?. prüft, ob der Wert links davon null oder undefined ist
+    if (!event?.Records?.length) {
+        throw new Error("Invalid S3 Event");
+    }
+
+    const outputBucket = process.env.OUTPUT_BUCKET;
+    const record = event.Records[0];
+    const s3Event = record?.s3;
+
+    const inputBucket = s3Event?.bucket?.name;
+
+    // Dekodiert den S3 Object-Key, damit Sonderzeichen und Leerzeichen korrekt verarbeitet werden
+    const imageKey = decodeURIComponent(s3Event?.object?.key?.replace(/\+/g, " ") || "");
+
+    // Prüft, ob der Output-Bucket vorhanden ist
+    if (!outputBucket) {
+        throw new Error("Environment variable OUTPUT_BUCKET not set");
+    }
+
+    // Prüft, ob Input-Bucket und Image-Key vorhanden sind
+    if (!inputBucket || !imageKey) {
+        throw new Error("Input bucket or image key not set");
+    }
+
+    // Ermittelt die Dateiendung
+    const fileEnding = getFileEnding(imageKey);
+
+    // Prüft, ob die Dateiendung unterstützt wird
+    if (!["jpg", "jpeg", "png"].includes(fileEnding)) {
+        throw new Error("Face Rekognition only allows file extensions: jpg, jpeg and png");
+    }
+
+    return {
+        outputBucket,
+        inputBucket,
+        imageKey
+    };
+}
