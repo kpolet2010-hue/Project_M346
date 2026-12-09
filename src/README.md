@@ -14,18 +14,6 @@ flowchart TD
     F --> G["JSON im S3 Output-Bucket speichern"]
 ```
 
-### Architektur Diagramm
-```mermaid
-flowchart LR
-    A["Client"] -->|Bild-Upload| B[("S3 Input-Bucket")]
-    B -->|S3 Event| C["AWS Lambda"]
-    C -->|Celebrity Recognition| D["Amazon Rekognition"]
-    D -->|Ergebnis| C
-    C -->|JSON speichern| E[("S3 Output-Bucket")]
-    C -.->|Logs| F["CloudWatch"]
-```
-
-
 ### Funktionen
 
 | Funktion | Aufgabe |
@@ -52,7 +40,6 @@ flowchart LR
 - `rekognition:RecognizeCelebrities`
 - `s3:GetObject`
 - `s3:PutObject`
-- CloudWatch Logs
 
 ### Benötigte npm-Pakete
 
