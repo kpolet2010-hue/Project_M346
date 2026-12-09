@@ -1,49 +1,70 @@
 ## Lambda-Funktion – `index.js`
 
-### Beschreibung
+Die AWS-Lambda-Funktion verarbeitet hochgeladene Bilder mithilfe von Amazon Rekognition. Erkannte Persönlichkeiten und das vollständige Analyseergebnis werden anschliessend als JSON-Datei im S3-Output-Bucket gespeichert.
 
-Die Datei `index.js` enthält die AWS-Lambda-Funktion zur Erkennung bekannter Persönlichkeiten mithilfe von **Amazon Rekognition**.
+### Verarbeitungsablauf
 
-Die Funktion wird automatisch ausgelöst, sobald ein Bild in den definierten S3-Input-Bucket hochgeladen wird. Anschliessend wird das Bild analysiert und das vollständige Ergebnis der Erkennung als JSON-Datei im S3-Output-Bucket gespeichert.
+```mermaid
+flowchart TD
+    A["Bild wird in S3 Input-Bucket hochgeladen"] --> B["Lambda wird ausgelöst"]
+    B --> C["Eingabedaten validieren"]
+    C --> D["Bild mit Amazon Rekognition analysieren"]
+    D --> E["Erkannte Persönlichkeiten protokollieren"]
+    E --> F["Ergebnis als JSON serialisieren"]
+    F --> G["JSON im S3 Output-Bucket speichern"]
+```
 
-### Ablauf der Lambda-Funktion
+### Architektur Diagramm
+```mermaid
+flowchart LR
+    A["Client"] -->|Bild-Upload| B[("S3 Input-Bucket")]
+    B -->|S3 Event| C["AWS Lambda"]
+    C -->|Celebrity Recognition| D["Amazon Rekognition"]
+    D -->|Ergebnis| C
+    C -->|JSON speichern| E[("S3 Output-Bucket")]
+    C -.->|Logs| F["CloudWatch"]
+```
 
-1. **Validierung der Eingabedaten:** Die Funktion überprüft, ob ein gültiges S3-Event vorhanden ist, ob der Output-Bucket definiert wurde und ob das hochgeladene Bild eine unterstützte Dateiendung besitzt (`.jpg`, `.jpeg` oder `.png`).
-2. **Bildverarbeitung:** Der S3-Bucket und der Dateiname des hochgeladenen Bildes werden aus dem Event ausgelesen.
-3. **Celebrity Recognition:** Amazon Rekognition analysiert das Bild mithilfe von `RecognizeCelebritiesCommand`.
-4. **Ausgabe der Ergebnisse:** Erkannte Persönlichkeiten sowie deren Confidence-Werte werden in der AWS-CloudWatch-Konsole protokolliert.
-5. **JSON-Speicherung:** Das vollständige Ergebnis wird mit `JSON.stringify()` serialisiert und mithilfe von `PutObjectCommand` im Output-Bucket gespeichert.
 
 ### Funktionen
 
-| Funktion | Beschreibung |
+| Funktion | Aufgabe |
 |---|---|
-| `handler(event)` | Haupteinstiegspunkt der Lambda-Funktion. Steuert den gesamten Verarbeitungsablauf. |
-| `validateEnvironment(event)` | Überprüft das S3-Event, die Umgebungsvariablen und die Dateiendung. |
-| `getFileEnding(fileName)` | Ermittelt die Dateiendung des hochgeladenen Bildes. |
-| `saveResult(result, outputBucket, imageKey)` | Speichert das Rekognition-Ergebnis als JSON-Datei im Output-Bucket. |
+| `handler()` | Steuert den Verarbeitungsablauf |
+| `validateEnvironment()` | Validiert Event, Umgebungsvariablen und Dateiformat |
+| `getFileEnding()` | Ermittelt die Dateiendung |
+| `saveResult()` | Speichert das Ergebnis als JSON in S3 |
 
 ### Fehlerbehandlung
 
-Die Lambda-Funktion enthält verschiedene Validierungen und Fehlerbehandlungen:
+- Ungültige Eingabedaten und Dateiformate werden abgewiesen.
+- Fehler bei AWS-Anfragen werden protokolliert und weitergegeben.
+- S3-Speicheranfragen werden nach 15 Sekunden abgebrochen.
 
-- Ungültige oder fehlende S3-Event-Daten werden erkannt.
-- Eine fehlende Umgebungsvariable `OUTPUT_BUCKET` führt zu einem Fehler.
-- Nicht unterstützte Dateiformate werden abgewiesen.
-- Fehler bei der Speicherung in S3 werden protokolliert und erneut ausgelöst.
-- Ein `AbortController` bricht einen laufenden S3-Speicherrequest nach 15 Sekunden ab.
+### Konfiguration
 
-### Benötigte Umgebungsvariablen
-
-| Variable | Beschreibung |
+| Umgebungsvariable | Beschreibung |
 |---|---|
-| `OUTPUT_BUCKET` | Name des S3-Buckets, in welchem die JSON-Ergebnisse gespeichert werden. |
+| `OUTPUT_BUCKET` | Name des S3-Output-Buckets |
 
-### Benötigte AWS-Berechtigungen
+### Benötigte IAM-Berechtigungen
 
-Die IAM-Rolle der Lambda-Funktion benötigt die entsprechenden Berechtigungen für:
+- `rekognition:RecognizeCelebrities`
+- `s3:GetObject`
+- `s3:PutObject`
+- CloudWatch Logs
 
-- `rekognition:RecognizeCelebrities` – Ausführung der Celebrity-Erkennung.
-- `s3:GetObject` – Zugriff auf die hochgeladenen Bilder im Input-Bucket.
-- `s3:PutObject` – Speicherung der JSON-Ergebnisse im Output-Bucket.
-- CloudWatch Logs – Protokollierung der Ausführung und möglicher Fehler.
+### Benötigte npm-Pakete
+
+Für die Ausführung der Lambda-Funktion werden folgende Abhängigkeiten benötigt:
+
+| npm-Paket | Verwendung |
+|---|---|
+| `@aws-sdk/client-s3` | Zugriff auf S3 und Speicherung der JSON-Ergebnisse |
+| `@aws-sdk/client-rekognition` | Erkennung von Persönlichkeiten mithilfe von Amazon Rekognition |
+
+Installation:
+
+```bash
+npm install @aws-sdk/client-s3 @aws-sdk/client-rekognition
+```
