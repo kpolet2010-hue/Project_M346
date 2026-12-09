@@ -70,3 +70,12 @@ Das Deployment macht den Input-Bucket öffentlich beschreibbar und den Output-Bu
 | [`deployment/`](./deployment/) | Deployment-Script + [Anleitung](./deployment/README.md) |
 | [`tests/`](./tests/) | Integrationstest + [Test-Dokumentation](./tests/README.md) |
 | [`docs/`](./docs/) | [Übersicht der Dokumentation](./docs/README.md) |
+
+## KI-Nutzung
+
+Bei folgenden Komponenten wurde KI verwendet, sonst kann davon ausgegangen werden, dass KI nicht verwendet wurde.
+
+| Komponent | Umfang | Tool |
+|---|---|---|
+| `deployment/main.sh` | Template für Funktions-Kommentare, Überprüfung der Notwendigkeit von Linien, Hilfe bei der Rerunability | [Claude Chat](https://claude.ai/)
+| `deployment/README.md` | Empfehlungen für Inhalt (Themen), Mermaid Diagramm | [Claude Chat](https://claude.ai/)
