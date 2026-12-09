@@ -11,7 +11,6 @@ import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
 import {
     RekognitionClient,
     RecognizeCelebritiesCommand,
-    ContentType$
 } from "@aws-sdk/client-rekognition";
 
 // AWS Clients
