@@ -79,5 +79,7 @@ Bei folgenden Komponenten wurde KI verwendet, sonst kann davon ausgegangen werde
 |---|---|---|
 | `deployment/main.sh` | Template für Funktions-Kommentare, Überprüfung der Notwendigkeit von Linien, Hilfe bei der Rerunability | [Claude Chat](https://claude.ai/)
 | `deployment/README.md` | Empfehlungen für Inhalt (Themen), Mermaid Diagramm | [Claude Chat](https://claude.ai/)
-| `tests/test.sh` | Grundgerüst und Ablauf; von David Krnetic geprüft und angepasst (Header, Kommentare, Variablennamen, Sonderfälle) | Claude Code |
-| `tests/README.md` | Struktur, Mermaid-Diagramme und Erklärungen; von David Krnetic geprüft und ergänzt, Testprotokolle selbst erstellt | Claude Code |
+| `tests/test.sh` | Grundgerüst und Ablauf; von David Krnetic geprüft und angepasst (Header, Kommentare, Variablennamen, Sonderfälle) | [Claude Code](https://claude.ai/code) |
+| `tests/README.md` | Struktur, Mermaid-Diagramme und Erklärungen; von David Krnetic geprüft und ergänzt, Testprotokolle selbst erstellt | [Claude Code](https://claude.ai/code) |
+| `src/index.js` | Unterstützung bei Implementierung und Verbesserung der Lambda-Funktion, Fehlerbehandlung, Validierung, Timeout-Handling und Code-Kommentaren | [Claude Chat](https://claude.ai/) |
+| `src/README.md` | Unterstützung bei der Strukturierung und Kürzung der Dokumentation, Erstellung von Mermaid-Diagrammen sowie Beschreibung der benötigten npm-Pakete und Funktionen | [Claude Chat](https://claude.ai/) |
