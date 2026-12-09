@@ -115,7 +115,7 @@ create_public_bucket() {
         echo "Bucket $bucket exists, skipping creation"
     else
         echo "Creating bucket $bucket"
-        aws s3 mb "s3://$bucket"
+        aws s3 mb "s3://$bucket" >/dev/null
     fi
 
     # Die folgenden Aufrufe überschreiben nur
@@ -253,7 +253,7 @@ rm -f "out/$ZIP_FILE"
 OUT_PATH="$(pwd)/out/$ZIP_FILE"
 # Ändert den Pfad zum Ordner des Scripts, installiert die npm Pakete
 # und erstellt ein zip-Archiv
-(cd "$SOURCE_FOLDER" && npm ci --no-audit --no-fund && zip -qr "$OUT_PATH" .)
+(cd "$SOURCE_FOLDER" && npm ci --no-audit --no-fund > /dev/null 2>&1 && zip -qr "$OUT_PATH" . > /dev/null)
 
 # Erstellt beide Buckets mit den benötigten Berechtigungen
 create_public_bucket "$INPUT_BUCKET" write
