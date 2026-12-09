@@ -21,7 +21,7 @@ Aus dem Hauptordner des Repositories:
 ./tests/test.sh <pfad-zum-foto.jpg>
 ```
 
-Ein relativer Pfad wird ab dem Hauptordner gelesen. Das Ergebnis wird dort als `<Fotoname>.json` gespeichert.
+Ein relativer Pfad wird ab dem Hauptordner gelesen. Das Ergebnis wird in `tests/output/<Fotoname>.json` gespeichert (nicht in Git).
 
 ## Ablauf
 
@@ -33,11 +33,13 @@ flowchart TD
     C -- ja --> D[Altes Ergebnis im Out-Bucket löschen]
     D --> E[Foto in In-Bucket hochladen]
     E --> F[Alle 2 s prüfen, ob foto.jpg.json im Out-Bucket liegt<br>maximal 60 s]
-    F --> G[JSON aus Out-Bucket herunterladen]
+    F --> F2{Ergebnis da?}
+    F2 -- nein --> Y[Fehlermeldung und Abbruch]
+    F2 -- ja --> G[JSON aus Out-Bucket herunterladen]
     G --> H[Namen und MatchConfidence ausgeben]
 ```
 
-*Abbildung 1: Ablauf des Test-Scripts. Der Abbruch bei fehlendem Foto ist der einzige geplante Fehlerfall.*
+*Abbildung 1: Ablauf des Test-Scripts. Es gibt zwei Abbrüche: fehlendes Foto und kein Ergebnis nach 60 s.*
 
 ## Zusammenspiel mit dem Service
 

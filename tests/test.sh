@@ -30,22 +30,32 @@ aws s3 cp "$FOTO" "s3://$INPUT_BUCKET/$NAME" --region "$REGION" > /dev/null
 
 # Alle 2 Sekunden prüfen, ob das Ergebnis da ist (max 60s)
 echo "Warte auf Analyse ..."
+GEFUNDEN=nein
 for i in $(seq 1 30); do
   if aws s3api head-object --bucket "$OUTPUT_BUCKET" --key "$ERGEBNIS" --region "$REGION" > /dev/null 2>&1; then
+    GEFUNDEN=ja
     break
   fi
   sleep 2
 done
 
-# JSON herunterladen (Timeout nach 60s)
-aws s3 cp "s3://$OUTPUT_BUCKET/$ERGEBNIS" "$ERGEBNIS" --region "$REGION" > /dev/null
-echo "Ergebnis gespeichert: $ERGEBNIS"
+# Nach 60s ohne Ergebnis abbrechen
+if [ "$GEFUNDEN" = "nein" ]; then
+  echo "Fehler: Nach 60 Sekunden kein Ergebnis in $OUTPUT_BUCKET. Logs der Lambda in CloudWatch prüfen."
+  exit 1
+fi
+
+# JSON herunterladen (in tests/output, der Ordner ist in .gitignore)
+mkdir -p tests/output
+ZIEL="tests/output/$ERGEBNIS"
+aws s3 cp "s3://$OUTPUT_BUCKET/$ERGEBNIS" "$ZIEL" --region "$REGION" > /dev/null
+echo "Ergebnis gespeichert: $ZIEL"
 
 # Ausgabe
 echo "Erkannte Personen:"
-ANZAHL=$(jq '.CelebrityFaces | length' "$ERGEBNIS")
+ANZAHL=$(jq '.CelebrityFaces | length' "$ZIEL")
 if [ "$ANZAHL" -eq 0 ]; then
   echo "  keine bekannte Person erkannt"
 else
-  jq -r '.CelebrityFaces[] | "  \(.Name): \(.MatchConfidence)%"' "$ERGEBNIS"
+  jq -r '.CelebrityFaces[] | "  \(.Name): \(.MatchConfidence)%"' "$ZIEL"
 fi
