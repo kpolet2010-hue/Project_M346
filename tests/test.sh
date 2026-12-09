@@ -1,4 +1,7 @@
 #!/bin/bash
+# Datum: 2026-12-02
+# Autor: David Krnetic
+#
 # Test-Script: Foto hochladen, auf Analyse warten, Ergebnis ausgeben
 # Voraussetzungen: AWS CLI, jq, ausgefuellte .env im Hauptordner
 
