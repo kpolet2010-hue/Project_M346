@@ -3,9 +3,6 @@
   "version": "1.0.0",
   "description": "M346 Cloud Face Recognition Service using AWS Rekognition",
   "main": "index.js",
-  "scripts": {
-    "test": "node index.js"
-  },
   "keywords": [
     "aws",
     "rekognition",

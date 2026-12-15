@@ -14,6 +14,8 @@ flowchart TD
     F --> G["JSON im S3 Output-Bucket speichern"]
 ```
 
+*Abbildung 1: Ablauf der Lambda-Funktion vom Hochladen des Bildes bis zum gespeicherten Ergebnis. Schlägt ein Schritt fehl, bricht die Funktion ab und es wird kein JSON gespeichert.*
+
 ### Funktionen
 
 | Funktion | Aufgabe |

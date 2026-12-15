@@ -1,9 +1,19 @@
 /*
     Autor: Kiano Polet
+    Datum: 2026-12-09
     Beschreibung: Diese Datei implementiert eine AWS-Lambda-Funktion, 
     welche hochgeladene Bilder analysiert, um bekannte Persönlichkeiten mithilfe von Amazon Rekognition zu erkennen. 
     Das Ergebnis der Analyse wird anschliessend als JSON-Datei serialisiert und im definierten S3-Output-Bucket gespeichert.
 
+    Quellen:
+    - Rekognition, Erkennung bekannter Persönlichkeiten: https://docs.aws.amazon.com/rekognition/latest/dg/celebrities.html
+    - Rekognition API, RecognizeCelebrities: https://docs.aws.amazon.com/rekognition/latest/APIReference/API_RecognizeCelebrities.html
+    - Lambda mit Node.js: https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html
+    - Lambda mit S3-Trigger: https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html
+    - AWS SDK für JavaScript v3, Rekognition: https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/rekognition/
+    - AWS SDK für JavaScript v3, S3: https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/s3/
+    - AbortController (Timeout): https://developer.mozilla.org/en-US/docs/Web/API/AbortController
+    - KI-Unterstützung: ChatGPT (https://chatgpt.com/), Details siehe Abschnitt "KI-Nutzung" im README.md
 */
 
 // Imports der AWS Services und Clients
@@ -17,7 +27,8 @@ import {
 const s3 = new S3Client({});
 const rekognitionClient = new RekognitionClient({});
 
-// Lambda Handler
+// Einstiegspunkt der Lambda-Funktion: wird beim Hochladen eines Bildes durch das S3-Event gestartet,
+// lässt das Bild von Rekognition analysieren und speichert das Ergebnis
 export async function handler(event) {
     const { outputBucket, inputBucket, imageKey } = validateEnvironment(event); 
 
@@ -51,6 +62,7 @@ export async function handler(event) {
     console.log("Recognition completed!");
 }
 
+// Speichert das Analyseergebnis als JSON-Datei (<Bildname>.json) im Output-Bucket
 async function saveResult(result, outputBucket, imageKey) {
     const outputKey = `${imageKey}.json`;
     const jsonData = JSON.stringify(result, null, 2);
