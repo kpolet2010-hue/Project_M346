@@ -103,7 +103,7 @@ Pro Testfall wird ein Protokoll mit Screenshots abgelegt. Mindestens 3 Testfäll
 | 2 | Mehrere Personen | Zwei bekannte Personen im selben Bild | Beide Namen mit je einer MatchConfidence | [README.md](test-protokolle/test2-manuell/README.md) |
 | 3 | Gesicht ohne Namen | Foto einer unbekannten Person | «Erkannte Personen: 0 (weitere Gesichter ohne Namen: 1)» | [README.md](test-protokolle/test3-manuell/README.md) |
 | 4 | Zweites Bildformat | Bekannte Person als `.png` | Wie Test 1 | [README.md](test-protokolle/test4-manuell/README.md) |
-| 5 | Falsches Format | `.docx` statt Bild | Kein Ergebnis, das Script meldet nach 60 s «Kein Ergebnis» |
+| 5 | Falsches Format | `.docx` statt Bild | Kein Ergebnis, das Script meldet nach 60 s «Kein Ergebnis» | [README.md](test-protokolle/test5-manuell/README.md) |
 | 6 | Dateiname | Bild mit Leerzeichen im Namen, z. B. `jeff bezos.jpg` | Wie Test 1, das Ergebnis heisst `jeff bezos.jpg.json` |
 | 7 | Mehrfachausführung | Test 1 zweimal hintereinander | Beide Läufe funktionieren fehlerfrei |
 | 8 | Falsche Bedienung | Script ohne Argument oder mit nicht vorhandener Datei | Hinweis zur Verwendung, Abbruch ohne AWS-Aufruf |
