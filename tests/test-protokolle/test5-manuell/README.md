@@ -1,17 +1,16 @@
 # Test 5
+.docx statt Bild
 
-## Voraussetzungen
-deployment/main.sh erfolgreich ausgeführt
+| Angabe | Wert |
+|---|---|
+| Testperson | Keine |
+| Testzeitpunkt | 16.12.2026 |
+| Datei | test.docx |
+| Erwartetes Ergebnis | Kein Ergebnis, das Script meldet nach 60 s «Kein Ergebnis» |
+| Tatsächliches Ergebnis | Kein Ergebnis, das Script meldet nach 60 s «Kein Ergebnis» |
+| Fazit | OK |
+| Empfehlung | - |
 
-## Ablauf
-
-1. 	.docx statt Bild in Test GUI hochladen
-2. Ergebnis prüfen
-
-### Erwartetes Ergebnis
-
-Kein Ergebnis, das Script meldet nach 60s "Kein Ergebnis"
-
-## Tatsächliches Ergebnis
+## Screenshot
 
 ![alt text](bilder/image.png)

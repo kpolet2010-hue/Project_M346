@@ -1,18 +1,17 @@
 # Test 7
+Test 1 zweimal hintereinander ausführenn, Test GUI in zwei Tabs öffnen und gleichzeit ausführen
 
-## Voraussetzungen
-deployment/main.sh erfolgreich ausgeführt
+| Angabe | Wert |
+|---|---|
+| Testperson | Jeff Bezos und Kiano Polet |
+| Testzeitpunkt | 16.12.2026 |
+| Datei | `jeff bezos.jpg`, Image.jpeg  |
+| Erwartetes Ergebnis | Beide Läufe funktionieren fehlerfrei |
+| Tatsächliches Ergebnis | Beide Läufe funktionieren fehlerfrei |
+| Fazit | OK |
+| Empfehlung | - |
 
-## Ablauf
-
-1. Test GUI in zwei Tabs öffnen und zwei valide Dateien gleichzeitig hochladen
-2. Ergebnis prüfen
-
-### Erwartetes Ergebnis
-
-Beide Läufe funktionieren fehlerfrei
-
-## Tatsächliches Ergebnis
+## Screenshots
 
 ![alt text](bilder/1.png)
 

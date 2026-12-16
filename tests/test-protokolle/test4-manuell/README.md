@@ -1,17 +1,16 @@
 # Test 4
+Bekannte Person als .png
 
-## Voraussetzungen
-deployment/main.sh erfolgreich ausgeführt
+| Angabe | Wert |
+|---|---|
+| Testperson | Sean Combs |
+| Testzeitpunkt | 16.12.2026 |
+| Datei | 1_Sean-Combs-PDiddy-24353781596558-731960679.png |
+| Erwartetes Ergebnis | Name mit hoher MatchConfidence |
+| Tatsächliches Ergebnis | Name mit hoher MatchConfidence als json |
+| Fazit | OK |
+| Empfehlung | - |
 
-## Ablauf
-
-1. Bild mit Persönlichkeit als .png Datei in Test GUI hochladen
-2. Ergebnis prüfen
-
-### Erwartetes Ergebnis
-
-Name mit hoher MatchConfidence
-
-## Tatsächliches Ergebnis
+## Screenshot
 
 ![alt text](bilder/image.png)

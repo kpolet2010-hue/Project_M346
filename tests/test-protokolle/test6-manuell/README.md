@@ -1,18 +1,17 @@
 # Test 6
+Bild mit Leerzeichen im Namen, z. B. jeff bezos.jpg
 
-## Voraussetzungen
-deployment/main.sh erfolgreich ausgeführt
+| Angabe | Wert |
+|---|---|
+| Testperson | Jeff Bezos |
+| Testzeitpunkt | 16.12.2026 |
+| Datei | `jeff bezos.jpg` |
+| Erwartetes Ergebnis | Ergebnis heisst `jeff bezos.jpg.json` |
+| Tatsächliches Ergebnis | `jeff bezos.jpg.json` |
+| Fazit | OK |
+| Empfehlung | - |
 
-## Ablauf
-
-1. Bild mit Leerzeichen im Namen, z.B. `jeff bezos.jpg` in Test GUI hochladen
-2. Ergebnis prüfen
-
-### Erwartetes Ergebnis
-
-Richtiges Ergebnis und das Ergebnis heisst z.B. `jeff bezos.jpg.json`
-
-## Tatsächliches Ergebnis
+## Screenshot
 
 Nicht gut ersichtlich aber der Dateiname heisst `jeff bezos.jpg.json`
 

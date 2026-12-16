@@ -1,17 +1,16 @@
 # Test 2
+Zwei bekannte Personen im selben Bild
 
-## Voraussetzungen
-deployment/main.sh erfolgreich ausgeführt
+| Angabe | Wert |
+|---|---|
+| Testpersonen | Jeffrey Epstein und Donald Trump |
+| Testzeitpunkt | 16.12.2026 |
+| Datei | 15470109_epstein-trump-img-2906927314.jpg |
+| Erwartetes Ergebnis | Beide Namen mit je einer MatchConfidence |
+| Tatsächliches Ergebnis | Beide Namen mit je einer MatchConfidence |
+| Fazit | OK |
+| Empfehlung | - |
 
-## Ablauf
-
-1. Bild mit zwei Persönlichkeiten in Test GUI hochladen
-2. Ergebnis prüfen
-
-### Erwartetes Ergebnis
-
-Richtiges Ergebnis wird angezeigt
-
-## Tatsächliches Ergebnis
+## Screenshot
 
 ![alt text](bilder/image.png)

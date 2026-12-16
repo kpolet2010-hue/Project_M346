@@ -1,17 +1,16 @@
 # Test 3
+Gesicht ohne Namen
 
-## Voraussetzungen
-deployment/main.sh erfolgreich ausgeführt
+| Angabe | Wert |
+|---|---|
+| Testperson | Kiano Polet |
+| Testzeitpunkt | 16.12.2026 |
+| Datei | Image.jpeg |
+| Erwartetes Ergebnis | «Erkannte Personen: 0 (weitere Gesichter ohne Namen: 1)» |
+| Tatsächliches Ergebnis | «Erkannte Personen: 0 (weitere Gesichter ohne Namen: 1)» |
+| Fazit | OK |
+| Empfehlung | - |
 
-## Ablauf
-
-1. Bild mit einer unbekannten Person in das Test GUI hochladen
-2. Ergebnis prüfen
-
-### Erwartetes Ergebnis
-
-Es wird "Erkannte Personen: 0 (weitere Gesichter ohne Namen: 1)" angezeigt
-
-## Tatsächliches Ergebnis
+## Screenshot
 
 ![alt text](bilder/image.png)

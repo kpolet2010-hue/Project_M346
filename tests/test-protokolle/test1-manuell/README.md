@@ -1,20 +1,17 @@
 # Test 1
+Eine bekannte Person (`.jpg`)
 
-## Voraussetzungen
-deployment/main.sh erfolgreich ausgeführt
+| Angabe | Wert |
+|---|---|
+| Testperson | Dwayne Johnson |
+| Testzeitpunkt | 16.12.2026 |
+| Datei | The-Rock-1434824716.jpg |
+| Erwartetes Ergebnis | Name mit hoher MatchConfidence |
+| Tatsächliches Ergebnis | Name mit hoher MatchConfidence als json |
+| Fazit | OK |
+| Empfehlung | - |
 
-## Ablauf
-
-1. Bild hochladen in Input Bucket
-2. Überprüfen ob Ergebnis in Output Bucket gelandet ist
-3. Ergebnis aus Output Bucket herunterladen
-4. Ergebnis überprüfen
-
-### Erwartetes Ergebnis
-Ergebnis als .json mit richtiger Celebrity.
-
-## Tatsächliches Ergebnis
-Testfall mit Datei `The-Rock-1434824716.jpg` erfolgreich:
+## Screenshots
 
 ![alt text](bilder/1.png)
 
