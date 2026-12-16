@@ -49,7 +49,7 @@ Das Script liest eine `.env`-Datei. Standardpfad ist `../.env` relativ zum Scrip
 | `INPUT_BUCKET`  | Name des Input-Buckets (Upload)                      | `my-face-input`          |
 | `OUTPUT_BUCKET` | Name des Output-Buckets (Ergebnisse)                 | `my-face-output`         |
 | `FUNCTION_NAME` | Name der Lambda-Funktion                             | `facerecognition`        |
-| `RUNTIME`       | Lambda-Runtime                                       | `nodejs20.x`             |
+| `RUNTIME`       | Lambda-Runtime                                       | `nodejs22.x`             |
 | `HANDLER`       | Handler der Funktion                                 | `index.handler`          |
 | `REGION`        | AWS-Region                                           | `us-east-1`              |
 | `SOURCE_FOLDER` | Ordner mit dem Quellcode (+ `package.json` und `package-lock.json`) | `../src` |
@@ -61,7 +61,7 @@ Beispiel `.env`:
 INPUT_BUCKET=my-face-input
 OUTPUT_BUCKET=my-face-output
 FUNCTION_NAME=facerecognition
-RUNTIME=nodejs20.x
+RUNTIME=nodejs22.x
 HANDLER=index.handler
 REGION=us-east-1
 SOURCE_FOLDER=../src
