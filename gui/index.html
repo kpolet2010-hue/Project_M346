@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<!--
+    Autor: Kiano Polet
+    Datum: 2026-12-16
+    Beschreibung: Oberfläche für manuelle Tests des FaceRecognition-Service (siehe server.js)
+    KI-Unterstützung: Claude Code (https://claude.ai/code)
+-->
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FaceRecognition Test</title>
+<style>
+    :root { --ink: #1b1f1d; --muted: #59615d; --line: #cfd5d1; --ok: #17693a; --bad: #a8261c; --mark: #cccc00; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: #f3f5f3; color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+    header { background: var(--ink); color: #fff; padding: 16px 24px; border-bottom: 6px solid var(--mark); }
+    h1 { margin: 0; font-size: 22px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; display: grid; gap: 24px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+    section { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 20px; }
+    .wide { grid-column: 1 / -1; }
+    .row { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    button { font: inherit; font-weight: 600; padding: 9px 16px; border: 1px solid var(--ink); border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+    button.primary { background: var(--ink); color: #fff; width: 100%; }
+    button:disabled { opacity: .45; cursor: default; }
+    :focus-visible { outline: 3px solid #2867c9; outline-offset: 2px; }
+    label { display: block; font-weight: 600; margin: 14px 0 4px; }
+    input[type=text], textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid #828b86; border-radius: 4px; }
+    #drop { display: block; margin: 0; padding: 22px; text-align: center; border: 2px dashed #828b86; border-radius: 6px; cursor: pointer; overflow-wrap: anywhere; }
+    #drop.over { background: #f8f8d2; }
+    #drop:focus-within { outline: 3px solid #2867c9; }
+    #file { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .checks { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px 24px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .checks li { overflow-wrap: anywhere; }
+    .muted { color: var(--muted); }
+    .ok { color: var(--ok); } .bad { color: var(--bad); }
+    #verdict { font-size: 22px; font-weight: 700; margin: 0; }
+    #photo { position: relative; display: inline-block; margin: 14px 0; line-height: 0; }
+    #photo img { max-width: 100%; max-height: 420px; }
+    .face { position: absolute; border: 3px solid var(--mark); box-shadow: 0 0 0 1px #000; }
+    .face.unknown { border-style: dashed; border-color: #fff; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }
+    td:last-child, th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    pre { background: #f3f5f3; border: 1px solid var(--line); padding: 12px; max-height: 340px; overflow: auto; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .fields { display: grid; gap: 0 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    details { margin-top: 14px; } summary { cursor: pointer; font-weight: 600; }
+    @media (max-width: 800px) { main { grid-template-columns: minmax(0, 1fr); padding: 12px; } }
+</style>
+</head>
+<body>
+<header><h1>FaceRecognition-Service testen</h1></header>
+<main>
+    <section class="wide">
+        <h2>Konfiguration</h2>
+        <p id="configState" class="muted" role="status"></p>
+        <details id="configBox"><summary>.env bearbeiten</summary>
+            <form id="config">
+                <div id="fields" class="fields"></div>
+                <p><button>In .env speichern</button></p>
+                <p class="muted">Nach einer Änderung muss deployment/main.sh neu ausgeführt werden, damit sie in AWS gilt.</p>
+            </form>
+        </details>
+    </section>
+
+    <section class="wide">
+        <div class="row"><h2>Ist der Service bereit?</h2><button id="check">Neu prüfen</button></div>
+        <ul id="checks" class="checks" aria-live="polite"></ul>
+    </section>
+
+    <section>
+        <h2>Test starten</h2>
+        <label id="drop" for="file"><span id="fileName">Datei hierher ziehen oder auswählen</span></label>
+        <input id="file" type="file">
+        <label for="tester">Testperson</label>
+        <input id="tester" type="text" autocomplete="name">
+        <label for="expected">Erwartetes Ergebnis</label>
+        <input id="expected" type="text" placeholder="z. B. Jeff Bezos wird erkannt">
+        <p><button id="start" class="primary" disabled>Hochladen und analysieren</button></p>
+        <p class="muted">Auch falsche Dateien wie .docx sind erlaubt, um den Fehlerfall zu testen.</p>
+    </section>
+
+    <section>
+        <h2>Ergebnis</h2>
+        <p id="verdict" role="status">Noch kein Test durchgeführt</p>
+        <p id="info" class="muted"></p>
+        <div id="photo" hidden></div>
+        <table id="people" hidden>
+            <thead><tr><th>Name</th><th>MatchConfidence</th></tr></thead><tbody></tbody>
+        </table>
+        <details id="jsonBox" hidden><summary>Vollständiges JSON</summary><pre id="json"></pre></details>
+        <div id="after" hidden>
+            <details id="logBox"><summary>CloudWatch-Logs der Lambda-Funktion</summary>
+                <p><button id="loadLogs">Logs laden</button></p><pre id="logs">Noch nicht geladen</pre></details>
+        </div>
+    </section>
+
+    <section id="protocolBox" class="wide" hidden>
+        <div class="row"><h2>Testprotokoll</h2><button id="copy">Markdown kopieren</button></div>
+        <label for="conclusion">Fazit und Empfehlung</label>
+        <textarea id="conclusion" rows="3"></textarea>
+        <pre id="protocol"></pre>
+    </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const STEPS = {
+    cleanup: "Altes Ergebnis wird gelöscht …",
+    upload: "Datei wird in den Input-Bucket hochgeladen …",
+    wait: "Warten auf die Lambda-Funktion (maximal 60 Sekunden) …",
+    download: "Ergebnis wird heruntergeladen …"
+};
+let file = null;
+let imageUrl = null;
+let test = null; // Angaben zum letzten abgeschlossenen Test
+
+// Erstellt Elemente mit textContent, damit Namen und Logs nie als HTML interpretiert werden
+function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+}
+
+function setVerdict(text, className = "") {
+    $("verdict").textContent = text;
+    $("verdict").className = className;
+}
+
+async function getJson(url) {
+    const response = await fetch(url);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    return data;
+}
+
+// Zeigt den Zustand aller AWS-Komponenten an
+async function checkService() {
+    $("check").disabled = true;
+    $("checks").replaceChildren(element("li", "Wird geprüft …", "muted"));
+    let checks;
+    try {
+        checks = await getJson("/api/status");
+    } catch (error) {
+        checks = [{ name: "Prüfung", ok: false, detail: error.message }];
+    }
+    $("checks").replaceChildren(...checks.map(({ name, ok, detail }) => {
+        const item = element("li");
+        item.append(element("strong", `${ok ? "✓" : "✗"} ${name}`, ok ? "ok" : "bad"), element("br"), element("span", detail, "muted"));
+        return item;
+    }));
+    $("check").disabled = false;
+}
+
+const FIELD_HINTS = {
+    INPUT_BUCKET: "Weltweit eindeutiger Name",
+    OUTPUT_BUCKET: "Weltweit eindeutiger Name",
+    REGION: "Region des Learner Labs",
+    FUNCTION_NAME: "Name der Lambda-Funktion",
+    RUNTIME: "Lambda-Runtime",
+    HANDLER: "Datei und Funktion des Lambda-Codes",
+    SOURCE_FOLDER: "Relativ zum Ordner deployment/",
+    ZIP_FILE: "Name des Deployment-Archivs"
+};
+
+function setConfigState(text, className = "muted") {
+    $("configState").textContent = text;
+    $("configState").className = className;
+}
+
+// Füllt das Formular mit den Werten aus der .env oder den Beispielwerten
+async function loadConfig() {
+    try {
+        const { exists, complete, values } = await getJson("/api/config");
+        $("fields").replaceChildren(...values.map(([key, value]) => {
+            const field = element("div");
+            const label = element("label", key);
+            const input = element("input");
+            label.htmlFor = input.id = `env-${key}`;
+            input.name = key;
+            input.type = "text";
+            input.value = value;
+            input.required = true;
+            input.spellcheck = false;
+            field.append(label, input, element("small", FIELD_HINTS[key], "muted"));
+            return field;
+        }));
+        const example = values.some(([, value]) => value.endsWith("mein-name"));
+        if (!exists) setConfigState("Es gibt noch keine .env. Die Beispielwerte sind eingetragen, bitte Bucket-Namen anpassen und speichern.", "bad");
+        else if (!complete) setConfigState("In der .env fehlen Werte. Vorschläge sind eingetragen, bitte prüfen und speichern.", "bad");
+        else if (example) setConfigState("Die Bucket-Namen sind noch Beispielwerte, bitte anpassen.", "bad");
+        else setConfigState("Die .env ist vollständig ausgefüllt.");
+        $("configBox").open = !exists || !complete || example;
+    } catch (error) {
+        setConfigState(error.message, "bad");
+    }
+}
+
+async function saveConfig(event) {
+    event.preventDefault();
+    const button = $("config").querySelector("button");
+    button.disabled = true;
+    try {
+        const response = await fetch("/api/config", {
+            method: "POST", body: JSON.stringify(Object.fromEntries(new FormData($("config"))))
+        });
+        if (!response.ok) throw new Error((await response.json()).error);
+        await loadConfig();
+        if (!$("configBox").open) setConfigState("Gespeichert. Die .env ist vollständig ausgefüllt.", "ok");
+        checkService();
+    } catch (error) {
+        setConfigState(`Nicht gespeichert. ${error.message}`, "bad");
+    }
+    button.disabled = false;
+}
+
+function selectFile(selected) {
+    if (!selected || $("start").dataset.running) return;
+    file = selected;
+    $("fileName").textContent = file.name;
+    $("start").disabled = false;
+}
+
+// Zeichnet einen Rahmen um ein Gesicht (Rekognition liefert Anteile der Bildgrösse)
+function faceBox(box, label, className) {
+    const node = element("div", undefined, className);
+    node.title = label;
+    for (const [side, value] of [["left", box.Left], ["top", box.Top], ["width", box.Width], ["height", box.Height]]) {
+        node.style[side] = `${value * 100}%`;
+    }
+    return node;
+}
+
+function showResult({ result, seconds, resultKey }) {
+    const people = result.CelebrityFaces || [];
+    const unknown = result.UnrecognizedFaces || [];
+    setVerdict(people.length ? `${people.length} ${people.length === 1 ? "Person" : "Personen"} erkannt` : "Keine bekannte Person erkannt", "ok");
+    $("info").textContent = `Service hat geantwortet nach ca. ${seconds.toFixed(0)} s. Gesichter ohne Namen: ${unknown.length}. Datei: ${resultKey}`;
+
+    $("people").tBodies[0].replaceChildren(...people.map((person) => {
+        const row = element("tr");
+        row.append(element("td", person.Name), element("td", `${person.MatchConfidence.toFixed(2)} %`));
+        return row;
+    }));
+    $("people").hidden = !people.length;
+    $("json").textContent = JSON.stringify(result, null, 2);
+    $("jsonBox").hidden = false;
+
+    if (file.type.startsWith("image/")) {
+        imageUrl = URL.createObjectURL(file);
+        const image = element("img");
+        image.src = imageUrl;
+        image.alt = `Getestetes Bild ${file.name}`;
+        $("photo").replaceChildren(image,
+            ...people.map((person) => faceBox(person.Face.BoundingBox, person.Name, "face")),
+            ...unknown.map((face) => faceBox(face.BoundingBox, "Unbekannt", "face unknown")));
+        $("photo").hidden = false;
+    }
+    return people.length
+        ? people.map((person) => `${person.Name} (${person.MatchConfidence.toFixed(2)} %)`).join(", ") + `, Gesichter ohne Namen: ${unknown.length}`
+        : `Keine bekannte Person erkannt, Gesichter ohne Namen: ${unknown.length}`;
+}
+
+// Baut das Protokoll nach der Vorlage in tests/README.md
+function updateProtocol() {
+    if (!test) return;
+    const cell = (text) => text.trim().replace(/\|/g, "\\|").replace(/\s*\n\s*/g, "<br>");
+    $("protocol").textContent = [
+        "| Angabe | Wert |", "|---|---|",
+        `| Testperson | ${cell($("tester").value)} |`,
+        `| Testzeitpunkt | ${test.time} |`,
+        `| Foto | \`${test.fileName}\` |`,
+        `| Erwartetes Ergebnis | ${cell($("expected").value)} |`,
+        `| Tatsächliches Ergebnis | ${cell(test.actual)} |`,
+        "| Screenshot | |",
+        `| Fazit und Empfehlung | ${cell($("conclusion").value)} |`
+    ].join("\n");
+}
+
+async function startTest() {
+    const started = new Date();
+    test = null;
+    $("start").dataset.running = "1";
+    $("start").disabled = true;
+    for (const id of ["photo", "people", "jsonBox", "after", "protocolBox"]) $(id).hidden = true;
+    if (imageUrl) URL.revokeObjectURL(imageUrl);
+    $("logs").textContent = "Noch nicht geladen";
+    $("conclusion").value = "";
+    $("info").textContent = file.name;
+    setVerdict("Datei wird übertragen …");
+
+    let actual = null;
+    const handle = (message) => {
+        if (STEPS[message.step]) setVerdict(STEPS[message.step]);
+        else if (message.step === "done") actual = showResult(message);
+        else if (message.step === "timeout") {
+            setVerdict("Kein Ergebnis nach 60 Sekunden", "bad");
+            $("info").textContent = "Bei einer ungültigen Datei ist das richtig so. Die Ursache steht in den CloudWatch-Logs.";
+            actual = "Kein Ergebnis nach 60 Sekunden";
+        } else if (message.step === "error") throw new Error(message.error);
+    };
+
+    try {
+        const response = await fetch(`/api/test?name=${encodeURIComponent(file.name)}`, { method: "POST", body: file });
+        if (!response.ok) throw new Error((await response.json()).error);
+        const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+        let buffer = "";
+        for (let part = await reader.read(); !part.done; part = await reader.read()) {
+            buffer += part.value;
+            const lines = buffer.split("\n");
+            buffer = lines.pop();
+            lines.forEach((line) => handle(JSON.parse(line)));
+        }
+        if (!actual) throw new Error("Die Verbindung zum lokalen Server wurde unterbrochen");
+        test = { since: started.getTime(), time: started.toLocaleString("de-CH"), fileName: file.name, actual };
+        $("after").hidden = false;
+        $("protocolBox").hidden = false;
+        updateProtocol();
+    } catch (error) {
+        setVerdict("Test konnte nicht durchgeführt werden", "bad");
+        $("info").textContent = error.message;
+    }
+    delete $("start").dataset.running;
+    $("start").disabled = false;
+}
+
+async function loadLogs() {
+    $("loadLogs").disabled = true;
+    $("logs").textContent = "Wird geladen …";
+    try {
+        const lines = await getJson(`/api/logs?since=${test.since}`);
+        $("logs").textContent = lines.join("\n") || "Noch keine Einträge. CloudWatch braucht manchmal einige Sekunden, danach nochmals laden.";
+    } catch (error) {
+        $("logs").textContent = error.message;
+    }
+    $("loadLogs").disabled = false;
+}
+
+$("config").onsubmit = saveConfig;
+$("check").onclick = checkService;
+$("start").onclick = startTest;
+$("loadLogs").onclick = loadLogs;
+$("file").onchange = (event) => selectFile(event.target.files[0]);
+$("drop").ondragover = (event) => { event.preventDefault(); $("drop").classList.add("over"); };
+$("drop").ondragleave = () => $("drop").classList.remove("over");
+$("drop").ondrop = (event) => { event.preventDefault(); $("drop").classList.remove("over"); selectFile(event.dataTransfer.files[0]); };
+for (const id of ["tester", "expected", "conclusion"]) $(id).oninput = updateProtocol;
+$("copy").onclick = async () => {
+    await navigator.clipboard.writeText($("protocol").textContent);
+    $("copy").textContent = "Kopiert";
+    setTimeout(() => { $("copy").textContent = "Markdown kopieren"; }, 1500);
+};
+loadConfig();
+checkService();
+</script>
+</body>
+</html>
