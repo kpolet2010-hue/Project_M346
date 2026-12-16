@@ -109,17 +109,3 @@ Pro Testfall wird ein Protokoll mit Screenshots abgelegt. Mindestens 3 Testfäll
 | 8 | Falsche Bedienung | Script ohne Argument oder mit nicht vorhandener Datei | Hinweis zur Verwendung, Abbruch ohne AWS-Aufruf |
 
 Nicht getestet wird die maximale Dateigrösse: Ohne ein echtes, sehr grosses Bild lässt sich der Fehler nicht von einem ungültigen Format unterscheiden. Rechte, Trigger und Erkennungsqualität gehören zum AWS-Service selbst.
-
-Beim Fehlfall (Test 5) gehört ein Screenshot des CloudWatch-Logs der Lambda ins Protokoll, weil nur dort die Ursache steht.
-
-Vorlage für jedes Protokoll:
-
-| Angabe | Wert |
-|---|---|
-| Testperson | |
-| Testzeitpunkt | |
-| Foto | |
-| Erwartetes Ergebnis | |
-| Tatsächliches Ergebnis | |
-| Screenshot | |
-| Fazit und Empfehlung | |
