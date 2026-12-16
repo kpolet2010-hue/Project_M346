@@ -1,10 +1,10 @@
 # Face Recognition Deployment (AWS)
 
 Bash-Script (`main.sh`), das eine Face-Recognition-Pipeline auf AWS bereitstellt:
-- Input-Bucket: Der Bucket, bei dem die zu scannenden Bilder hochgeladen werden, jeder kann Bilder hochladen
+- Input-Bucket: Der Bucket, bei dem die zu scannenden Bilder hochgeladen werden
 - S3-Event-Benachrichtigung: Erkennt ob ein Bild im Input Bucket hochgeladen wurde und löst die Lambda-Funktion aus
 - Lambda-Funktion: Erkennt welche bekannte Person im Bild ist und lädt das Ergebnis als JSON im Output Bucket hoch
-- Output-Bucket: Der Bucket, bei dem die Ergebnisse als JSON Dateien verfügbar sind, jeder kann die Dateien lesen
+- Output-Bucket: Der Bucket, bei dem die Ergebnisse als JSON Dateien verfügbar sind
 
 Das Script kann mehrmals ausgeführt werden und berücksichtigt Änderungen in der Konfiguration und in der Lambda-Funktion.
 
@@ -80,7 +80,6 @@ ENV_FILE=/pfad/zur/.env ./main.sh
 
 ## Hinweise
 
-- Beide Buckets sind bewusst öffentlich. Der Input-Bucket erlaubt anonymes Hochladen, der Output-Bucket anonymes Lesen.
 - Durch `set -euo pipefail` bricht das Script bei Fehlern, ungesetzten Variablen und fehlgeschlagenen Pipes sofort ab.
 - Bucket-Namen sind in S3 global eindeutig. Wähle also einen Namen, der nicht schon vergeben ist.
 - Das Script muss aus dem Verzeichnis gestartet werden, in dem `out/` und `SOURCE_FOLDER` (relativer Pfad) liegen sollen.

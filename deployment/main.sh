@@ -125,27 +125,19 @@ function_exists() {
 }
 
 #######################################
-# Erstellt einen Bucket (falls noch nicht vorhanden) und macht ihn öffentlich
-# lesbar oder beschreibbar.
+# Erstellt einen Bucket (falls noch nicht vorhanden)
 #
 # Ablauf:
 #   1. Bucket anlegen falls er noch nicht bereits angelegt ist
-#   2. Block-Public-Access-Einstellungen deaktivieren
-#   3. Bucket Policy für anonymen Zugriff setzen
 #
 # Arguments:
 #   $1 - Bucket Name
-#   $2 - Modus:
-#          "write" - öffentlicher Schreibzugriff (s3:PutObject, Sid "PublicWrite")
-#          "read"  - öffentlicher Lesezugriff (s3:GetObject, Sid "PublicRead");
-#                    jeder andere Wert wird ebenfalls als "read" behandelt
 #
 # Outputs: Statusmeldung, ob der Bucket angelegt oder übersprungen wurde
 #
 #######################################
 create_public_bucket() {
     local bucket="$1"
-    local mode="$2"
 
     if bucket_exists "$bucket"; then
         echo "Bucket $bucket exists, skipping creation"
@@ -153,36 +145,7 @@ create_public_bucket() {
         echo "Creating bucket $bucket"
         aws s3 mb "s3://$bucket" >/dev/null
     fi
-
-    # Die folgenden Aufrufe überschreiben nur
-    aws s3api put-public-access-block \
-      --bucket "$bucket" \
-      --public-access-block-configuration \
-      "BlockPublicAcls=false,IgnorePublicAcls=false,BlockPublicPolicy=false,RestrictPublicBuckets=false"
-
-    local action
-    local sid
-    if [[ "$mode" == "write" ]]; then
-        sid="PublicWrite"; action="s3:PutObject"
-    else
-        sid="PublicRead"; action="s3:GetObject"
-    fi
-
-    local policy
-    policy='{
-        "Version": "2012-10-17",
-        "Statement": [{
-            "Sid": "'"$sid"'",
-            "Effect": "Allow",
-            "Principal": "*",
-            "Action": "'"$action"'",
-            "Resource": "arn:aws:s3:::'"$bucket"'/*"
-        }]
-    }'
-
-    aws s3api put-bucket-policy --bucket "$bucket" --policy "$policy"
 }
-
 
 #######################################
 # Legt die Lambda-Funktion neu an oder aktualisiert Code und Konfiguration, 
@@ -295,9 +258,9 @@ OUT_PATH="$(pwd)/out/$ZIP_FILE"
 # und erstellt ein zip-Archiv
 (cd "$SOURCE_FOLDER" && npm ci --no-audit --no-fund > /dev/null 2>&1 && zip -qr "$OUT_PATH" . > /dev/null)
 
-# Erstellt beide Buckets mit den benötigten Berechtigungen
-create_public_bucket "$INPUT_BUCKET" write
-create_public_bucket "$OUTPUT_BUCKET" read
+# Erstellt beide Buckets
+create_public_bucket "$INPUT_BUCKET"
+create_public_bucket "$OUTPUT_BUCKET"
 
 # Erstellt die Lambda Funktion, falls nicht vorhanden, sonst wird sie geupdated
 deploy_lambda
