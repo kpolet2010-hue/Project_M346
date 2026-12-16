@@ -185,6 +185,8 @@ deploy_lambda() {
           --runtime "$RUNTIME" \
           --handler "$HANDLER" \
           --role "$ROLE_ARN" \
+          --timeout 30 \
+          --memory-size 256 \
           --environment "Variables={OUTPUT_BUCKET=$OUTPUT_BUCKET}" >/dev/null
         aws lambda wait function-updated-v2 --function-name "$FUNCTION_NAME"
     else
@@ -194,6 +196,8 @@ deploy_lambda() {
           --runtime "$RUNTIME" \
           --handler "$HANDLER" \
           --role "$ROLE_ARN" \
+          --timeout 30 \
+          --memory-size 256 \
           --zip-file "fileb://out/$ZIP_FILE" \
           --environment "Variables={OUTPUT_BUCKET=$OUTPUT_BUCKET}" >/dev/null
         aws lambda wait function-active-v2 --function-name "$FUNCTION_NAME"
