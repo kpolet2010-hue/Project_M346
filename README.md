@@ -83,6 +83,7 @@ Das Deployment macht den Input-Bucket öffentlich beschreibbar und den Output-Bu
 | [`src/`](./src/) | Lambda-Funktion, Node.js-Abhängigkeiten |
 | [`deployment/`](./deployment/) | Deployment-Script + [Anleitung](./deployment/README.md) |
 | [`tests/`](./tests/) | Integrationstest + [Test-Dokumentation](./tests/README.md) |
+| [`gui/`](./gui/) | Lokale Weboberfläche für manuelle Tests + [Anleitung](./gui/README.md) |
 | [`docs/`](./docs/) | [Übersicht der Dokumentation](./docs/README.md) |
 
 ## Aufgabenverteilung
@@ -127,5 +128,6 @@ Bei folgenden Komponenten wurde KI verwendet, sonst kann davon ausgegangen werde
 | `deployment/README.md` | Empfehlungen für Inhalt (Themen), Mermaid Diagramm; von Alexander Wolf selbst geschrieben | [Claude Chat](https://claude.ai/) |
 | `tests/test.sh` | Grundgerüst und Ablauf; von David Krnetic geprüft und angepasst (Header, Kommentare, Variablennamen, Sonderfälle) | [Claude Code](https://claude.ai/code) |
 | `tests/README.md` | Struktur, Mermaid-Diagramme und Erklärungen; von David Krnetic geprüft und ergänzt, Testprotokolle selbst erstellt | [Claude Code](https://claude.ai/code) |
+| `gui/` | Server, Oberfläche und Anleitung vollständig mit KI erstellt | [Claude Code](https://claude.ai/code) |
 | `src/index.js` | Vorschläge zu Implementierung und Verbesserung der Lambda-Funktion, Fehlerbehandlung, Validierung, Timeout-Handling und Code-Kommentaren; Code von Kiano Polet selbst geschrieben; Quellenangaben im Header und Kommentare zu `handler()` und `saveResult()` mit Claude Code ergänzt | [ChatGPT](https://chatgpt.com/), [Claude Code](https://claude.ai/code) |
 | `src/README.md` | Vorschläge zu Strukturierung und Kürzung der Dokumentation, Mermaid-Diagrammen sowie Beschreibung der benötigten npm-Pakete und Funktionen; von Kiano Polet selbst geschrieben; Bildlegende mit Claude Code ergänzt | [ChatGPT](https://chatgpt.com/), [Claude Code](https://claude.ai/code) |
