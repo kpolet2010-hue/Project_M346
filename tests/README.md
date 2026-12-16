@@ -97,9 +97,9 @@ Erkannte Personen: 1 (weitere Gesichter ohne Namen: 0)
 
 Pro Testfall wird ein Protokoll mit Screenshots abgelegt. Mindestens 3 Testfälle sind gefordert.
 
-| Nr. | Grenze | Testfall | Erwartung |
-|---|---|---|---|
-| 1 | Normalfall | Eine bekannte Person (`.jpg`) | Name mit hoher MatchConfidence |
+| Nr. | Grenze | Testfall | Erwartung | Ergebnis |
+|---|---|---|---|---|
+| 1 | Normalfall | Eine bekannte Person (`.jpg`) | Name mit hoher MatchConfidence | [README.md](test-protokolle/test1-manuell/README.md) |
 | 2 | Mehrere Personen | Zwei bekannte Personen im selben Bild | Beide Namen mit je einer MatchConfidence |
 | 3 | Gesicht ohne Namen | Foto einer unbekannten Person | «Erkannte Personen: 0 (weitere Gesichter ohne Namen: 1)» |
 | 4 | Zweites Bildformat | Bekannte Person als `.png` | Wie Test 1 |
