@@ -105,7 +105,7 @@ Pro Testfall wird ein Protokoll mit Screenshots abgelegt. Mindestens 3 Testfäll
 | 4 | Zweites Bildformat | Bekannte Person als `.png` | Wie Test 1 | [README.md](test-protokolle/test4-manuell/README.md) |
 | 5 | Falsches Format | `.docx` statt Bild | Kein Ergebnis, das Script meldet nach 60 s «Kein Ergebnis» | [README.md](test-protokolle/test5-manuell/README.md) |
 | 6 | Dateiname | Bild mit Leerzeichen im Namen, z. B. `jeff bezos.jpg` | Wie Test 1, das Ergebnis heisst `jeff bezos.jpg.json` | [README.md](test-protokolle/test6-manuell/README.md) |
-| 7 | Mehrfachausführung | Test 1 zweimal hintereinander | Beide Läufe funktionieren fehlerfrei |
+| 7 | Mehrfachausführung | Test 1 zweimal hintereinander | Beide Läufe funktionieren fehlerfrei | [README.md](test-protokolle/test7-manuell/README.md) |
 | 8 | Falsche Bedienung | Script ohne Argument oder mit nicht vorhandener Datei | Hinweis zur Verwendung, Abbruch ohne AWS-Aufruf |
 
 Nicht getestet wird die maximale Dateigrösse: Ohne ein echtes, sehr grosses Bild lässt sich der Fehler nicht von einem ungültigen Format unterscheiden. Rechte, Trigger und Erkennungsqualität gehören zum AWS-Service selbst.
