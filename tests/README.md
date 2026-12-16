@@ -95,17 +95,17 @@ Erkannte Personen: 1 (weitere Gesichter ohne Namen: 0)
 
 ## Testprotokolle
 
-Pro Testfall wird ein Protokoll mit Screenshots abgelegt. Mindestens 3 Testfälle sind gefordert.
+Die Tests sind für den Lauf mit [test.sh](test.sh) vorgesehen. Das Protokoll liegt gesammelt in [test-protokolle/testskript](test-protokolle/testskript/README.md) mit Testperson, Testzeitpunkt, Screenshots, Ergebnis und Fazit. Die Spalte «Ergebnis» zeigt, was manuell beobachtet wurde, bis die Läufe mit `test.sh` eingetragen sind.
 
-| Nr. | Grenze | Testfall | Erwartung | Manuelles Ergebnis |
+| Nr. | Testfall | Erwartung | Ergebnis | Protokoll |
 |---|---|---|---|---|
-| 1 | Normalfall | Eine bekannte Person (`.jpg`) | Name mit hoher MatchConfidence | [README.md](test-protokolle/test1-manuell/README.md) |
-| 2 | Mehrere Personen | Zwei bekannte Personen im selben Bild | Beide Namen mit je einer MatchConfidence | [README.md](test-protokolle/test2-manuell/README.md) |
-| 3 | Gesicht ohne Namen | Foto einer unbekannten Person | «Erkannte Personen: 0 (weitere Gesichter ohne Namen: 1)» | [README.md](test-protokolle/test3-manuell/README.md) |
-| 4 | Zweites Bildformat | Bekannte Person als `.png` | Wie Test 1 | [README.md](test-protokolle/test4-manuell/README.md) |
-| 5 | Falsches Format | `.docx` statt Bild | Kein Ergebnis, das Script meldet nach 60 s «Kein Ergebnis» | [README.md](test-protokolle/test5-manuell/README.md) |
-| 6 | Dateiname | Bild mit Leerzeichen im Namen, z. B. `jeff bezos.jpg` | Wie Test 1, das Ergebnis heisst `jeff bezos.jpg.json` | [README.md](test-protokolle/test6-manuell/README.md) |
-| 7 | Mehrfachausführung | Test 1 zweimal hintereinander | Beide Läufe funktionieren fehlerfrei | [README.md](test-protokolle/test7-manuell/README.md) |
-| 8 | Falsche Bedienung | Script ohne Argument oder mit nicht vorhandener Datei | Hinweis zur Verwendung, Abbruch ohne AWS-Aufruf | [README.md](test-protokolle/test8-manuell/README.md)
+| 1 | Eine bekannte Person (`.jpg`) | Name mit hoher MatchConfidence | Dwayne Johnson 99.88 % (manuell) | [Test 1](test-protokolle/testskript/README.md#test-1-eine-bekannte-person) |
+| 2 | Zwei bekannte Personen im selben Bild | Beide Namen mit je einer MatchConfidence | Zwei Personen erkannt (manuell) | [Test 2](test-protokolle/testskript/README.md#test-2-zwei-bekannte-personen-auf-einem-bild) |
+| 3 | Foto einer unbekannten Person | «Erkannte Personen: 0 (weitere Gesichter ohne Namen: 1)» | Ein Gesicht ohne Namen (manuell) | [Test 3](test-protokolle/testskript/README.md#test-3-gesicht-ohne-namen) |
+| 4 | Bekannte Person als `.png` | Wie Test 1 | Sean Combs 100.00 % (manuell) | [Test 4](test-protokolle/testskript/README.md#test-4-zweites-bildformat-png) |
+| 5 | `.docx` statt Bild | Kein Ergebnis nach 60 Sekunden | Kein Ergebnis nach 60 s (manuell) | [Test 5](test-protokolle/testskript/README.md#test-5-falsches-dateiformat-docx-statt-bild) |
+| 6 | Bild mit Leerzeichen im Namen | Wie Test 1, Ergebnis `jeff bezos.jpg.json` | Jeff Bezos 100.00 % (manuell) | [Test 6](test-protokolle/testskript/README.md#test-6-dateiname-mit-leerzeichen) |
+| 7 | Zwei Läufe gleichzeitig | Beide Läufe funktionieren fehlerfrei | Beide mit Ergebnis (manuell) | [Test 7](test-protokolle/testskript/README.md#test-7-zwei-läufe-gleichzeitig) |
+| 8 | Script ohne Argument oder mit nicht vorhandener Datei | Hinweis zur Verwendung, Abbruch ohne AWS-Aufruf | Verwendungshinweis (mit `test.sh`) | [Test 8](test-protokolle/testskript/README.md#test-8-falsche-bedienung) |
 
 Nicht getestet wird die maximale Dateigrösse: Ohne ein echtes, sehr grosses Bild lässt sich der Fehler nicht von einem ungültigen Format unterscheiden. Rechte, Trigger und Erkennungsqualität gehören zum AWS-Service selbst.
