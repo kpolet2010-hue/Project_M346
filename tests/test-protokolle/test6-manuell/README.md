@@ -3,7 +3,7 @@ Bild mit Leerzeichen im Namen, z. B. jeff bezos.jpg
 
 | Angabe | Wert |
 |---|---|
-| Testperson | Jeff Bezos |
+| Testperson | Alexander Wolf |
 | Testzeitpunkt | 16.12.2026 |
 | Datei | `jeff bezos.jpg` |
 | Erwartetes Ergebnis | Ergebnis heisst `jeff bezos.jpg.json` |

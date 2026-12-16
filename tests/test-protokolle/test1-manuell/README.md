@@ -3,7 +3,7 @@ Eine bekannte Person (`.jpg`)
 
 | Angabe | Wert |
 |---|---|
-| Testperson | Dwayne Johnson |
+| Testperson | Alexander Wolf |
 | Testzeitpunkt | 16.12.2026 |
 | Datei | The-Rock-1434824716.jpg |
 | Erwartetes Ergebnis | Name mit hoher MatchConfidence |

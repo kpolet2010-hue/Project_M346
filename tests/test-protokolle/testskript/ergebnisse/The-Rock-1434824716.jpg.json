@@ -1,0 +1,106 @@
+{
+  "CelebrityFaces": [
+    {
+      "Urls": [
+        "www.wikidata.org/wiki/Q10738",
+        "www.imdb.com/name/nm0425005"
+      ],
+      "Name": "Dwayne Johnson",
+      "Id": "1dh2aQ",
+      "Face": {
+        "BoundingBox": {
+          "Width": 0.2561497092247009,
+          "Height": 0.2568051517009735,
+          "Left": 0.4110257625579834,
+          "Top": 0.02469714544713497
+        },
+        "Confidence": 99.98131561279297,
+        "Landmarks": [
+          {
+            "Type": "eyeRight",
+            "X": 0.6048668026924133,
+            "Y": 0.10559353977441788
+          },
+          {
+            "Type": "nose",
+            "X": 0.5398333668708801,
+            "Y": 0.13457679748535156
+          },
+          {
+            "Type": "mouthLeft",
+            "X": 0.47922608256340027,
+            "Y": 0.19193196296691895
+          },
+          {
+            "Type": "eyeLeft",
+            "X": 0.4890621602535248,
+            "Y": 0.09552464634180069
+          },
+          {
+            "Type": "mouthRight",
+            "X": 0.5753716230392456,
+            "Y": 0.20035095512866974
+          }
+        ],
+        "Pose": {
+          "Roll": 5.913549423217773,
+          "Yaw": -0.4217663109302521,
+          "Pitch": 18.937593460083008
+        },
+        "Quality": {
+          "Brightness": 81.8812484741211,
+          "Sharpness": 98.564208984375
+        },
+        "Emotions": [
+          {
+            "Type": "ANGRY",
+            "Confidence": 54.736328125
+          },
+          {
+            "Type": "FEAR",
+            "Confidence": 33.846702575683594
+          },
+          {
+            "Type": "SURPRISED",
+            "Confidence": 10.61279296875
+          },
+          {
+            "Type": "HAPPY",
+            "Confidence": 1.06201171875
+          },
+          {
+            "Type": "DISGUSTED",
+            "Confidence": 0.3414154052734375
+          },
+          {
+            "Type": "CONFUSED",
+            "Confidence": 0.07927417755126953
+          },
+          {
+            "Type": "CALM",
+            "Confidence": 0.04189014434814453
+          },
+          {
+            "Type": "SAD",
+            "Confidence": 0.00400543212890625
+          }
+        ],
+        "Smile": {
+          "Value": false,
+          "Confidence": 61.29867935180664
+        }
+      },
+      "MatchConfidence": 99.8759765625,
+      "KnownGender": {
+        "Type": "Male"
+      }
+    }
+  ],
+  "UnrecognizedFaces": [],
+  "$metadata": {
+    "httpStatusCode": 200,
+    "requestId": "07ed7a29-f8b5-4bd8-a74e-64cd683c9225",
+    "attempts": 1,
+    "totalRetryDelay": 0
+  }
+}

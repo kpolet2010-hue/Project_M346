@@ -18,8 +18,8 @@ flowchart TD
     C --> D[Account ID und<br/>Role ARN ermitteln]
     D --> E[out/ anlegen,<br/>alte ZIP löschen]
     E --> F["npm ci und zip<br/>im SOURCE_FOLDER"]
-    F --> G["Input Bucket anlegen<br/>(öffentlich schreibbar)"]
-    G --> H["Output Bucket anlegen<br/>(öffentlich lesbar)"]
+    F --> G["Input Bucket anlegen<br/>(falls nicht vorhanden)"]
+    G --> H["Output Bucket anlegen<br/>(falls nicht vorhanden)"]
     H --> I{Lambda existiert?}
     I -- Ja --> J[Code und Konfiguration<br/>aktualisieren]
     I -- Nein --> K[Funktion erstellen]

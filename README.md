@@ -74,7 +74,7 @@ Das Script lädt das Bild hoch, wartet auf das JSON-Ergebnis und gibt erkannte N
 
 ## Sicherheit
 
-Das Deployment macht den Input-Bucket öffentlich beschreibbar und den Output-Bucket öffentlich lesbar. Damit können beliebige Personen Bilder hochladen und Ergebnisse abrufen. Verwende deshalb keine vertraulichen oder persönlichen Bilder und nur Test-Buckets.
+Beide Buckets sind privat. Bilder hochladen und Ergebnisse abrufen kann nur, wer gültige Zugangsdaten für das AWS-Konto hat. Die Lambda-Funktion greift über die IAM-Rolle `LabRole` auf die Buckets und auf Amazon Rekognition zu. Zugangsdaten gehören nicht ins Repository, und die Datei `.env` ist über `.gitignore` ausgeschlossen.
 
 ## Projektstruktur
 
@@ -128,7 +128,7 @@ Bei folgenden Komponenten wurde KI verwendet, sonst kann davon ausgegangen werde
 | `deployment/README.md` | Empfehlungen für Inhalt (Themen), Mermaid Diagramm; von Alexander Wolf selbst geschrieben | [Claude Chat](https://claude.ai/) |
 | `tests/test.sh` | Grundgerüst und Ablauf; von David Krnetic geprüft und angepasst (Header, Kommentare, Variablennamen, Sonderfälle) | [Claude Code](https://claude.ai/code) |
 | `tests/README.md` | Struktur, Mermaid-Diagramme und Erklärungen; von David Krnetic geprüft und ergänzt, Testprotokolle selbst erstellt | [Claude Code](https://claude.ai/code) |
-| `tests/test-protokolle/testskript/` | Vorlage des Protokoll-READMEs (Aufbau, Befehle, erwartete Ergebnisse); Testwerte, Screenshots und Fazit von David Krnetic selbst | [Claude Code](https://claude.ai/code) |
+| `tests/test-protokolle/testskript/` | Aufbau, Befehle, erwartete Ergebnisse, Übertragung der Testwerte sowie Entwurf von Fazit und Empfehlung; Tests von den Projektmitgliedern selbst durchgeführt | [Claude Code](https://claude.ai/code) |
 | `gui/` | Server, Oberfläche und Anleitung vollständig mit KI erstellt | [Claude Code](https://claude.ai/code) |
 | `src/index.js` | Vorschläge zu Implementierung und Verbesserung der Lambda-Funktion, Fehlerbehandlung, Validierung, Timeout-Handling und Code-Kommentaren; Code von Kiano Polet selbst geschrieben; Quellenangaben im Header und Kommentare zu `handler()` und `saveResult()` mit Claude Code ergänzt | [ChatGPT](https://chatgpt.com/), [Claude Code](https://claude.ai/code) |
 | `src/README.md` | Vorschläge zu Strukturierung und Kürzung der Dokumentation, Mermaid-Diagrammen sowie Beschreibung der benötigten npm-Pakete und Funktionen; von Kiano Polet selbst geschrieben; Bildlegende mit Claude Code ergänzt | [ChatGPT](https://chatgpt.com/), [Claude Code](https://claude.ai/code) |

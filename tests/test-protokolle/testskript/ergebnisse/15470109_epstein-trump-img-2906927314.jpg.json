@@ -1,0 +1,201 @@
+{
+  "CelebrityFaces": [
+    {
+      "Urls": [
+        "www.wikidata.org/wiki/Q2904131",
+        "www.imdb.com/name/nm10830113"
+      ],
+      "Name": "Jeffrey Epstein",
+      "Id": "3DB7u2L",
+      "Face": {
+        "BoundingBox": {
+          "Width": 0.1514798253774643,
+          "Height": 0.3988678753376007,
+          "Left": 0.2829388380050659,
+          "Top": 0.1435013860464096
+        },
+        "Confidence": 99.99974060058594,
+        "Landmarks": [
+          {
+            "Type": "eyeRight",
+            "X": 0.40395742654800415,
+            "Y": 0.3288136422634125
+          },
+          {
+            "Type": "nose",
+            "X": 0.380475789308548,
+            "Y": 0.36952221393585205
+          },
+          {
+            "Type": "mouthLeft",
+            "X": 0.3313329219818115,
+            "Y": 0.41304945945739746
+          },
+          {
+            "Type": "eyeLeft",
+            "X": 0.3478294312953949,
+            "Y": 0.290157288312912
+          },
+          {
+            "Type": "mouthRight",
+            "X": 0.37791720032691956,
+            "Y": 0.44470223784446716
+          }
+        ],
+        "Pose": {
+          "Roll": 23.874996185302734,
+          "Yaw": 14.963521957397461,
+          "Pitch": 13.748671531677246
+        },
+        "Quality": {
+          "Brightness": 71.11297607421875,
+          "Sharpness": 95.51618957519531
+        },
+        "Emotions": [
+          {
+            "Type": "HAPPY",
+            "Confidence": 99.0234375
+          },
+          {
+            "Type": "CALM",
+            "Confidence": 0.13227462768554688
+          },
+          {
+            "Type": "SURPRISED",
+            "Confidence": 0.05003809928894043
+          },
+          {
+            "Type": "CONFUSED",
+            "Confidence": 0.024199485778808594
+          },
+          {
+            "Type": "FEAR",
+            "Confidence": 0.016987323760986328
+          },
+          {
+            "Type": "SAD",
+            "Confidence": 0.010281801223754883
+          },
+          {
+            "Type": "DISGUSTED",
+            "Confidence": 0.009429454803466797
+          },
+          {
+            "Type": "ANGRY",
+            "Confidence": 0.00432133674621582
+          }
+        ],
+        "Smile": {
+          "Value": true,
+          "Confidence": 94.90940856933594
+        }
+      },
+      "MatchConfidence": 99.99727630615234,
+      "KnownGender": {
+        "Type": "Male"
+      }
+    },
+    {
+      "Urls": [
+        "www.wikidata.org/wiki/Q22686",
+        "www.imdb.com/name/nm0874339"
+      ],
+      "Name": "Donald Trump",
+      "Id": "I4ma5e",
+      "Face": {
+        "BoundingBox": {
+          "Width": 0.1363033503293991,
+          "Height": 0.32111936807632446,
+          "Left": 0.5608397722244263,
+          "Top": 0.1474587619304657
+        },
+        "Confidence": 99.99961853027344,
+        "Landmarks": [
+          {
+            "Type": "eyeRight",
+            "X": 0.6464099287986755,
+            "Y": 0.2521861493587494
+          },
+          {
+            "Type": "nose",
+            "X": 0.6101439595222473,
+            "Y": 0.32364028692245483
+          },
+          {
+            "Type": "mouthLeft",
+            "X": 0.5990960001945496,
+            "Y": 0.37835726141929626
+          },
+          {
+            "Type": "eyeLeft",
+            "X": 0.5865586996078491,
+            "Y": 0.2616889178752899
+          },
+          {
+            "Type": "mouthRight",
+            "X": 0.6492580771446228,
+            "Y": 0.3709220290184021
+          }
+        ],
+        "Pose": {
+          "Roll": -5.423433780670166,
+          "Yaw": -13.273462295532227,
+          "Pitch": 0.379325807094574
+        },
+        "Quality": {
+          "Brightness": 82.49268341064453,
+          "Sharpness": 92.22801208496094
+        },
+        "Emotions": [
+          {
+            "Type": "CALM",
+            "Confidence": 42.418155670166016
+          },
+          {
+            "Type": "HAPPY",
+            "Confidence": 9.822591781616211
+          },
+          {
+            "Type": "DISGUSTED",
+            "Confidence": 9.527587890625
+          },
+          {
+            "Type": "CONFUSED",
+            "Confidence": 2.2290549278259277
+          },
+          {
+            "Type": "SAD",
+            "Confidence": 1.14288330078125
+          },
+          {
+            "Type": "FEAR",
+            "Confidence": 0.858306884765625
+          },
+          {
+            "Type": "SURPRISED",
+            "Confidence": 0.3669261932373047
+          },
+          {
+            "Type": "ANGRY",
+            "Confidence": 0.08182525634765625
+          }
+        ],
+        "Smile": {
+          "Value": true,
+          "Confidence": 60.355735778808594
+        }
+      },
+      "MatchConfidence": 99.81376647949219,
+      "KnownGender": {
+        "Type": "Male"
+      }
+    }
+  ],
+  "UnrecognizedFaces": [],
+  "$metadata": {
+    "httpStatusCode": 200,
+    "requestId": "73e83bf6-2bf3-42a9-a626-594e15ef0f08",
+    "attempts": 1,
+    "totalRetryDelay": 0
+  }
+}

@@ -3,7 +3,7 @@ Gesicht ohne Namen
 
 | Angabe | Wert |
 |---|---|
-| Testperson | Kiano Polet |
+| Testperson | Alexander Wolf |
 | Testzeitpunkt | 16.12.2026 |
 | Datei | Image.jpeg |
 | Erwartetes Ergebnis | «Erkannte Personen: 0 (weitere Gesichter ohne Namen: 1)» |

@@ -3,7 +3,7 @@ Testscript ohne Argument oder mit nicht vorhandener Datei ausführen
 
 | Angabe | Wert |
 |---|---|
-| Testperson | - |
+| Testperson | Alexander Wolf |
 | Testzeitpunkt | 16.12.2026 |
 | Datei | -  |
 | Erwartetes Ergebnis | Hinweis zur Verwendung, Abbruch ohne AWS-Aufruf |

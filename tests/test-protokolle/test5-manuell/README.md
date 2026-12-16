@@ -3,7 +3,7 @@
 
 | Angabe | Wert |
 |---|---|
-| Testperson | Keine |
+| Testperson | Alexander Wolf |
 | Testzeitpunkt | 16.12.2026 |
 | Datei | test.docx |
 | Erwartetes Ergebnis | Kein Ergebnis, das Script meldet nach 60 s «Kein Ergebnis» |

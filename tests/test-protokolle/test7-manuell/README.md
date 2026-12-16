@@ -3,7 +3,7 @@ Test 1 zweimal hintereinander ausführenn, Test GUI in zwei Tabs öffnen und gle
 
 | Angabe | Wert |
 |---|---|
-| Testperson | Jeff Bezos und Kiano Polet |
+| Testperson | Alexander Wolf |
 | Testzeitpunkt | 16.12.2026 |
 | Datei | `jeff bezos.jpg`, Image.jpeg  |
 | Erwartetes Ergebnis | Beide Läufe funktionieren fehlerfrei |
