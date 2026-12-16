@@ -51,7 +51,7 @@ done
 # Nach 60s ohne Ergebnis abbrechen
 if [ "$GEFUNDEN" = "nein" ]; then
   echo "Kein Ergebnis nach 60 Sekunden. Die Lambda hat die Datei nicht verarbeiten können"
-  echo "(z.B. kein gültiges Bild). Details: Logs der Lambda in CloudWatch."
+  echo "(z.B. kein gültiges Bild)."
   exit 1
 fi
 
