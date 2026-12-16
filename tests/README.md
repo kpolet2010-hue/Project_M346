@@ -104,13 +104,13 @@ Pro Testfall wird ein Protokoll mit Screenshots abgelegt. Mindestens 3 Testfäll
 | 3 | Gesicht ohne Namen | Foto einer unbekannten Person | «Erkannte Personen: 0 (weitere Gesichter ohne Namen: 1)» |
 | 4 | Zweites Bildformat | Bekannte Person als `.png` | Wie Test 1 |
 | 5 | Falsches Format | `.docx` statt Bild | Kein Ergebnis, das Script meldet nach 60 s «Kein Ergebnis» |
-| 6 | Dateiname | Bild mit Leerzeichen im Namen, z. B. `jeff bezos.jpg` | Vermutlich kein Ergebnis: S3 kodiert den Namen im Event |
+| 6 | Dateiname | Bild mit Leerzeichen im Namen, z. B. `jeff bezos.jpg` | Wie Test 1, das Ergebnis heisst `jeff bezos.jpg.json` |
 | 7 | Mehrfachausführung | Test 1 zweimal hintereinander | Beide Läufe funktionieren fehlerfrei |
 | 8 | Falsche Bedienung | Script ohne Argument oder mit nicht vorhandener Datei | Hinweis zur Verwendung, Abbruch ohne AWS-Aufruf |
 
 Nicht getestet wird die maximale Dateigrösse: Ohne ein echtes, sehr grosses Bild lässt sich der Fehler nicht von einem ungültigen Format unterscheiden. Rechte, Trigger und Erkennungsqualität gehören zum AWS-Service selbst.
 
-Bei Fehlfällen (Tests 5 und 6) gehört ein Screenshot des CloudWatch-Logs der Lambda ins Protokoll, weil nur dort die Ursache steht.
+Beim Fehlfall (Test 5) gehört ein Screenshot des CloudWatch-Logs der Lambda ins Protokoll, weil nur dort die Ursache steht.
 
 Vorlage für jedes Protokoll:
 

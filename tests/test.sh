@@ -2,6 +2,14 @@
 # Datum: 2026-12-02
 # Autor: David Krnetic
 #
+# Quellen:
+# - AWS CLI, s3 cp: https://docs.aws.amazon.com/cli/latest/reference/s3/cp.html
+# - AWS CLI, s3 rm: https://docs.aws.amazon.com/cli/latest/reference/s3/rm.html
+# - AWS CLI, s3api head-object: https://docs.aws.amazon.com/cli/latest/reference/s3api/head-object.html
+# - Rekognition, Antwort von RecognizeCelebrities: https://docs.aws.amazon.com/rekognition/latest/APIReference/API_RecognizeCelebrities.html
+# - jq Manual: https://jqlang.github.io/jq/manual/
+# - KI-Unterstützung: Claude Code, Details siehe Abschnitt "KI-Nutzung" im README.md
+#
 # Test-Script: Datei hochladen, auf Analyse warten, Ergebnis ausgeben
 # Gedacht für Sonderfälle: z.B. docx statt jpg oder zwei Personen im Bild
 # Voraussetzungen: AWS CLI, jq, ausgefuellte .env im Hauptordner
