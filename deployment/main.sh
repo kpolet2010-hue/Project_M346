@@ -8,7 +8,43 @@
 #
 # Dependencies: zip, aws cli, npm
 # Autor: Alexander Wolf
+# Datum: 2026-12-16
 # Version: 1.0.0
+
+# -------------
+# -- Quellen --
+# -------------
+# Bash:
+# source:             https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html
+# set -euo pipefail:  https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html
+# :?                  https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html
+# Funktionen:         https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html
+#
+# Tools:
+#   zip: https://manpages.ubuntu.com/manpages/noble/man1/zip.1.html
+#   npm: https://docs.npmjs.com/cli/commands/npm-ci
+#
+# AWS CLI:
+#   Umgebungsvariablen (AWS_DEFAULT_REGION): https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html
+#   Parameter aus Dateien (fileb://):        https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-file.html
+#   --query / --output text:                 https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html
+#
+# AWS CLI Befehle:
+#   sts get-caller-identity:              https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html
+#   s3 mb:                                https://docs.aws.amazon.com/cli/latest/reference/s3/mb.html
+#   s3api head-bucket:                    https://docs.aws.amazon.com/cli/latest/reference/s3api/head-bucket.html
+#   s3api put-public-access-block:        https://docs.aws.amazon.com/cli/latest/reference/s3api/put-public-access-block.html
+#   s3api put-bucket-policy:              https://docs.aws.amazon.com/cli/latest/reference/s3api/put-bucket-policy.html
+#   s3api put-bucket-notification-configuration:
+#                                         https://docs.aws.amazon.com/cli/latest/reference/s3api/put-bucket-notification-configuration.html
+#   lambda get-function:                  https://docs.aws.amazon.com/cli/latest/reference/lambda/get-function.html
+#   lambda create-function:               https://docs.aws.amazon.com/cli/latest/reference/lambda/create-function.html
+#   lambda update-function-code:          https://docs.aws.amazon.com/cli/latest/reference/lambda/update-function-code.html
+#   lambda update-function-configuration: https://docs.aws.amazon.com/cli/latest/reference/lambda/update-function-configuration.html
+#   lambda wait function-active-v2:       https://docs.aws.amazon.com/cli/latest/reference/lambda/wait/function-active-v2.html
+#   lambda wait function-updated-v2:      https://docs.aws.amazon.com/cli/latest/reference/lambda/wait/function-updated-v2.html
+#   lambda add-permission:                https://docs.aws.amazon.com/cli/latest/reference/lambda/add-permission.html
+#   lambda remove-permission:             https://docs.aws.amazon.com/cli/latest/reference/lambda/remove-permission.html
 
 # Bei Fehlern, ungesetzten Variablen und fehlgeschlagenen Pipelines sofort abbrechen 
 set -euo pipefail
