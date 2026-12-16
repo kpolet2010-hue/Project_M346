@@ -97,7 +97,7 @@ Erkannte Personen: 1 (weitere Gesichter ohne Namen: 0)
 
 Pro Testfall wird ein Protokoll mit Screenshots abgelegt. Mindestens 3 Testfälle sind gefordert.
 
-| Nr. | Grenze | Testfall | Erwartung | Ergebnis |
+| Nr. | Grenze | Testfall | Erwartung | Manuelles Ergebnis |
 |---|---|---|---|---|
 | 1 | Normalfall | Eine bekannte Person (`.jpg`) | Name mit hoher MatchConfidence | [README.md](test-protokolle/test1-manuell/README.md) |
 | 2 | Mehrere Personen | Zwei bekannte Personen im selben Bild | Beide Namen mit je einer MatchConfidence | [README.md](test-protokolle/test2-manuell/README.md) |
@@ -106,6 +106,6 @@ Pro Testfall wird ein Protokoll mit Screenshots abgelegt. Mindestens 3 Testfäll
 | 5 | Falsches Format | `.docx` statt Bild | Kein Ergebnis, das Script meldet nach 60 s «Kein Ergebnis» | [README.md](test-protokolle/test5-manuell/README.md) |
 | 6 | Dateiname | Bild mit Leerzeichen im Namen, z. B. `jeff bezos.jpg` | Wie Test 1, das Ergebnis heisst `jeff bezos.jpg.json` | [README.md](test-protokolle/test6-manuell/README.md) |
 | 7 | Mehrfachausführung | Test 1 zweimal hintereinander | Beide Läufe funktionieren fehlerfrei | [README.md](test-protokolle/test7-manuell/README.md) |
-| 8 | Falsche Bedienung | Script ohne Argument oder mit nicht vorhandener Datei | Hinweis zur Verwendung, Abbruch ohne AWS-Aufruf |
+| 8 | Falsche Bedienung | Script ohne Argument oder mit nicht vorhandener Datei | Hinweis zur Verwendung, Abbruch ohne AWS-Aufruf | [README.md](test-protokolle/test8-manuell/README.md)
 
 Nicht getestet wird die maximale Dateigrösse: Ohne ein echtes, sehr grosses Bild lässt sich der Fehler nicht von einem ungültigen Format unterscheiden. Rechte, Trigger und Erkennungsqualität gehören zum AWS-Service selbst.
