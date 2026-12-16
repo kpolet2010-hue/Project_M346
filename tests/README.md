@@ -101,7 +101,7 @@ Pro Testfall wird ein Protokoll mit Screenshots abgelegt. Mindestens 3 Testfäll
 |---|---|---|---|---|
 | 1 | Normalfall | Eine bekannte Person (`.jpg`) | Name mit hoher MatchConfidence | [README.md](test-protokolle/test1-manuell/README.md) |
 | 2 | Mehrere Personen | Zwei bekannte Personen im selben Bild | Beide Namen mit je einer MatchConfidence | [README.md](test-protokolle/test2-manuell/README.md) |
-| 3 | Gesicht ohne Namen | Foto einer unbekannten Person | «Erkannte Personen: 0 (weitere Gesichter ohne Namen: 1)» |
+| 3 | Gesicht ohne Namen | Foto einer unbekannten Person | «Erkannte Personen: 0 (weitere Gesichter ohne Namen: 1)» | [README.md](test-protokolle/test3-manuell/README.md) |
 | 4 | Zweites Bildformat | Bekannte Person als `.png` | Wie Test 1 |
 | 5 | Falsches Format | `.docx` statt Bild | Kein Ergebnis, das Script meldet nach 60 s «Kein Ergebnis» |
 | 6 | Dateiname | Bild mit Leerzeichen im Namen, z. B. `jeff bezos.jpg` | Wie Test 1, das Ergebnis heisst `jeff bezos.jpg.json` |
